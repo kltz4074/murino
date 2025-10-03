@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://bp0irk53g0nqi"]
+
+[ext_resource type="Script" path="res://Scripts/PlayerController.gd" id="1_iukft"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mf4mk"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mf4mk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lc1oi"]
+size = Vector3(0.0604248, 0.0101318, 0.0565948)
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0454458, 0)
+
+[node name="Player" type="RigidBody3D" parent="."]
+transform = Transform3D(0.868475, 0, 0, 0, 1, 0, 0, 0, 0.790465, 0, 2.7817, 0)
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_iukft")
+
+[node name="Collision" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.03703, 0, 1.53469, 0)
+shape = SubResource("CapsuleShape3D_mf4mk")
+
+[node name="Model" type="CSGMesh3D" parent="Player/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.964295, 0, -0.0335832, 0)
+mesh = SubResource("CapsuleMesh_mf4mk")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="Player/Collision/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999997, 0, -1.50111, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1.17641, 0, 0, 0, 1.27766, 0, 0, 0, 1.27766, -4.95617e-05, 0.491426, 0.000366514)
+shape = SubResource("BoxShape3D_lc1oi")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.370295, 3.27326, 5.12533)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(0.992702, -0.00145382, -0.120582, 0.00180442, 0.999994, 0.00279846, 0.120578, -0.00299561, 0.992699, -0.546128, 4.72127, 6.9845)
+spot_range = 13.4808
+spot_attenuation = 0.24
+spot_angle = 86.15
+spot_angle_attenuation = 1.7411
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(22.5415, 0, 0, 0, 1, 0, 0, 0, 15.6096, 0, 0, 0)
+use_collision = true

@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://uh0jodhw4kfv"]
+
+[ext_resource type="Script" path="res://Scripts/MainMenu/PlayButton.gd" id="1_tt5f1"]
+[ext_resource type="Script" path="res://Scripts/MainMenu/SettingsButton.gd" id="2_853f1"]
+
+[node name="MainMenu" type="Node2D"]
+
+[node name="PlayButton" type="Button" parent="."]
+offset_left = 446.0
+offset_top = 214.0
+offset_right = 950.0
+offset_bottom = 504.0
+scale = Vector2(0.470344, 0.470344)
+theme_override_font_sizes/font_size = 206
+text = "PLAY"
+script = ExtResource("1_tt5f1")
+
+[node name="SeettingsButton" type="Button" parent="."]
+offset_left = 428.0
+offset_top = 380.0
+offset_right = 1384.0
+offset_bottom = 670.0
+scale = Vector2(0.291595, 0.291595)
+theme_override_font_sizes/font_size = 206
+text = "SETTINGS"
+script = ExtResource("2_853f1")
+
+[connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="PlayButton" to="SeettingsButton" method="_on_play_button_pressed"]
+[connection signal="pressed" from="SeettingsButton" to="SeettingsButton" method="_on_pressed"]
