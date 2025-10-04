@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3 uid="uid://bp0irk53g0nqi"]
+
+[ext_resource type="Texture2D" uid="uid://qbrq5o575o0r" path="res://Assets/hdrs/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="2_a61fr"]
+[ext_resource type="Script" path="res://Assets/Scripts/PlayerController.gd" id="2_dgnlb"]
+[ext_resource type="Texture2D" uid="uid://b8da2l4rodymq" path="res://Assets/Textures/Dark/texture_07.png" id="2_gl6un"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cycvv"]
+albedo_texture = ExtResource("2_gl6un")
+uv1_triplanar = true
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_owchf"]
+panorama = ExtResource("2_a61fr")
+
+[sub_resource type="Sky" id="Sky_dgnlb"]
+sky_material = SubResource("PanoramaSkyMaterial_owchf")
+
+[sub_resource type="Environment" id="Environment_a61fr"]
+background_mode = 2
+sky = SubResource("Sky_dgnlb")
+tonemap_mode = 2
+fog_density = 0.0825
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a61fr"]
+radius = 0.295142
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dgnlb"]
+radius = 0.295142
+height = 1.2
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0454458, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(0.999962, 0, -0.00872654, 0, 1, 0, 0.00872654, 0, 0.999962, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_cycvv")
+use_collision = true
+size = Vector3(20, 1, 20)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(0.999962, 0, -0.00872654, 0, 1, 0, 0.00872654, 0, 0.999962, -0.0606064, 2.227, -7.36657)
+material_override = SubResource("StandardMaterial3D_cycvv")
+use_collision = true
+size = Vector3(20, 0.371094, 6.10986)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.36095, 0.833856, -3.00195)
+use_collision = true
+size = Vector3(1, 0.761902, 7.00391)
+
+[node name="env" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="env"]
+environment = SubResource("Environment_a61fr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env"]
+transform = Transform3D(0.888536, -0.35016, -0.296464, 0.297674, -0.0517347, 0.953265, -0.349133, -0.93526, 0.0582654, -1.37513, 4.48661, 0)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82733, 0)
+script = ExtResource("2_dgnlb")
+
+[node name="Standing_collision_shape" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_a61fr")
+
+[node name="crouching_collision_shape" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.398952, 0)
+shape = SubResource("CapsuleShape3D_dgnlb")
+disabled = true
+
+[node name="Head" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0709648, 0.501159, 0.380399)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0610384, 0, -0.375123)
+fov = 60.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00962853, -0.995118, 0.00511765)
+target_position = Vector3(0, 2, 0)

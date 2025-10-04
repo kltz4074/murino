@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://uh0jodhw4kfv"]
 
-[ext_resource type="Script" path="res://Scripts/MainMenu/PlayButton.gd" id="1_tt5f1"]
-[ext_resource type="Script" path="res://Scripts/MainMenu/SettingsButton.gd" id="2_853f1"]
+[ext_resource type="Script" path="res://Assets/Scripts/MainMenu/PlayButton.gd" id="1_tt5f1"]
+[ext_resource type="Script" path="res://Assets/Scripts/MainMenu/SettingsButton.gd" id="2_853f1"]
 
 [node name="MainMenu" type="Node2D"]
 
