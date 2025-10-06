@@ -1,0 +1,116 @@
+[gd_scene load_steps=14 format=3 uid="uid://bp0irk53g0nqi"]
+
+[ext_resource type="Texture2D" uid="uid://qbrq5o575o0r" path="res://Assets/hdrs/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="2_a61fr"]
+[ext_resource type="Script" path="res://Assets/Scripts/player/PlayerController.gd" id="2_dgnlb"]
+[ext_resource type="Texture2D" uid="uid://b8da2l4rodymq" path="res://Assets/Textures/Dark/texture_07.png" id="2_gl6un"]
+[ext_resource type="Script" path="res://Assets/Scripts/player/inventory/ItemGrabber.gd" id="4_ltsxh"]
+[ext_resource type="Script" path="res://Assets/Scripts/player/inventory/InventorySystem.gd" id="5_jqtiv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cycvv"]
+albedo_texture = ExtResource("2_gl6un")
+uv1_triplanar = true
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_owchf"]
+panorama = ExtResource("2_a61fr")
+
+[sub_resource type="Sky" id="Sky_dgnlb"]
+sky_material = SubResource("PanoramaSkyMaterial_owchf")
+
+[sub_resource type="Environment" id="Environment_a61fr"]
+background_mode = 2
+sky = SubResource("Sky_dgnlb")
+tonemap_mode = 2
+fog_density = 0.0825
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a61fr"]
+radius = 0.295142
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dgnlb"]
+radius = 0.295142
+height = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_ltsxh"]
+radius = 0.215
+height = 0.45
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jqtiv"]
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0454458, 0)
+
+[node name="floor" type="CSGBox3D" parent="."]
+transform = Transform3D(0.999962, 0, -0.00872654, 0, 1, 0, 0.00872654, 0, 0.999962, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_cycvv")
+use_collision = true
+size = Vector3(20, 1, 20)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="."]
+transform = Transform3D(0.999962, 0, -0.00872654, 0, 1, 0, 0.00872654, 0, 0.999962, -0.0606064, 2.11323, -7.36657)
+material_override = SubResource("StandardMaterial3D_cycvv")
+use_collision = true
+size = Vector3(20, 0.143555, 6.10986)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.36095, 0.833856, -3.00195)
+use_collision = true
+size = Vector3(1, 0.761902, 7.00391)
+
+[node name="env" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="env"]
+environment = SubResource("Environment_a61fr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env"]
+transform = Transform3D(0.888536, -0.35016, -0.296464, 0.297674, -0.0517347, 0.953265, -0.349133, -0.93526, 0.0582654, -1.37513, 4.48661, 0)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82733, 0)
+collision_mask = 11
+script = ExtResource("2_dgnlb")
+metadata/CanCollide = true
+
+[node name="Standing_collision_shape" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_a61fr")
+
+[node name="crouching_collision_shape" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.398952, 0)
+shape = SubResource("CapsuleShape3D_dgnlb")
+disabled = true
+
+[node name="Head" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head"]
+fov = 60.0
+
+[node name="ItemsCast" type="RayCast3D" parent="Player/Head"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+target_position = Vector3(0, 2.225, 0)
+collision_mask = 7
+
+[node name="Hand" type="Node3D" parent="Player/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.158656, -0.114962, -0.444029)
+
+[node name="RayCast3D" type="RayCast3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00962853, -0.995118, 0.00511765)
+target_position = Vector3(0, 2, 0)
+
+[node name="itemsSystem" type="Node3D" parent="Player"]
+
+[node name="GrabSystem" type="Node3D" parent="Player/itemsSystem"]
+script = ExtResource("4_ltsxh")
+
+[node name="InventorySystem" type="Node3D" parent="Player/itemsSystem"]
+script = ExtResource("5_jqtiv")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." groups=["Grabble"]]
+transform = Transform3D(0.328299, 0, 0, 0, 0.328299, 0, 0, 0, 0.328299, 0.853257, 3.34202, -4.19045)
+collision_layer = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("SphereMesh_ltsxh")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(0.465, 0, 0, 0, 0.465, 0, 0, 0, 0.465, 0, 0, 0)
+shape = SubResource("SphereShape3D_jqtiv")

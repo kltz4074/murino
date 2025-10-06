@@ -25,11 +25,16 @@ extends CharacterBody3D
 @export var lerp_speed = 10.0
 @export var crouching_deph = -0.5
 
+@export var WalkAnimSpeed: float = 10.0
+@export var WalkAnimHeigh: Vector3 = Vector3(0, 0.7, 0)
+var StarterHeadPos: Vector3
+
 var direction = Vector3.ZERO
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-
+	StarterHeadPos = head.position
+	
 func _input(event):
 	if event is InputEventMouseMotion:
 		rotate_y(deg_to_rad(-event.relative.x * mouse_sens))
@@ -68,10 +73,13 @@ func _physics_process(delta: float) -> void:
 			standing_collision_shape.disabled = false
 			crouching_collision_shape.disabled = true
 			head.position.y = lerp(head.position.y, 0.7, delta * lerp_speed)
-		if Input.is_action_pressed("sprint") and CanWalk and CanRun or Input.is_action_pressed("forward") and Input.is_action_pressed("sprint") and CanWalk and CanRun:
+		if Input.is_action_pressed("sprint") and CanWalk and CanRun or Input.is_action_pressed("forward") and Input.is_action_pressed("sprint") and CanWalk and CanRun or Input.is_action_pressed("joyLeft") and  Input.is_action_pressed("joyWalk") and CanWalk and CanRun:
+			 # sprint
 			current_speed = sprinting_speed
 		else:
 			current_speed = walking_speed
+			
+			
 	
 	
 	
@@ -94,5 +102,6 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = move_toward(velocity.x, 0, current_speed)
 			velocity.z = move_toward(velocity.z, 0, current_speed)
+			
 	
 	move_and_slide()
